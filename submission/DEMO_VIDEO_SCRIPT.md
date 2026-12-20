@@ -2,12 +2,12 @@
 
 > DRAFT storyboard and narration. Total runtime **4:15**, under the 5:00 limit.
 > Rules: the video must show the project working, must not include third-party trademarks, and must not use copyrighted music or material.
-> Record only after the app is deployed to a development site. Every on-screen result below matches the current code and demo data.
+> The app is deployed to `development` and `production`; live Jira/Confluence/Rovo screenshots can be recorded on an installed site. Every on-screen result below matches the current code and demo data.
 
 ## Production notes
 
 - **Audio:** voice-over only, or voice-over with original or royalty-free music that you have permission to use. No copyrighted music.
-- **Trademarks:** hide or crop browser bookmarks, OS taskbars, and unrelated logos. Demo data `gpu_name` values contain a third-party hardware brand (for example "NVIDIA RTX 4090 (Sandbox Pool A)"). That text appears in the Confluence report's *Execution Provenance* section. Before recording, either crop or blur that line, or replace the demo `gpu_name` values with neutral labels such as "GPU Sandbox Pool A". Platform names that are part of the product itself (Jira, Confluence, Rovo, Forge) are fine; avoid other vendors' names and logos in narration and on screen.
+- **Trademarks:** hide or crop browser bookmarks, OS taskbars, and unrelated logos. Demo data `gpu_name` values use neutral labels only (for example "Accelerator-24G-NodeA (Sandbox Pool A)", a dedicated accelerator node); no third-party hardware brand names appear in the code, the Confluence report's *Execution Provenance* section, or this script. If a live screenshot ever shows a vendor name or logo, crop or blur it before use. Platform names that are part of the product itself (Jira, Confluence, Rovo, Forge) are fine; avoid other vendors' names and logos in narration and on screen.
 - **Captions:** burn in or upload English captions.
 - **Voice:** calm, about 150 words per minute. Narration totals roughly 600 words, which fits 4:15.
 

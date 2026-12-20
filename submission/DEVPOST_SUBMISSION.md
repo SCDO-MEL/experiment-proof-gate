@@ -1,6 +1,6 @@
 # Experiment Proof Gate — Devpost Submission (Atlassian Codegeist 2026)
 
-> Status: DRAFT, local only. Nothing has been registered, deployed, or submitted.
+> Status: Forge app registered and deployed to `development` and `production` (App ID `ari:cloud:ecosystem::app/d0409bae-d6fe-4bc1-83fc-9d2708c496f4`). Distribution Sharing is enabled and the Judge Installation Link is listed below. Public GitHub repo is live. The Devpost submission form has **not** been submitted yet; demo video is still in draft.
 > Entrant: Ying Zhang (individual), Australia. Track: **Apps for Software Teams**.
 > Bonus prizes targeted: Best Agents (Rovo/Assignable), Best app with Atlassian MCP, Best Marketplace published app.
 > Rules note: one submission can win at most **one Grand Prize + one Bonus Prize**.
@@ -167,10 +167,12 @@ Experiment Proof Gate is prepared for a free Atlassian Marketplace listing: app 
 | --- | --- |
 | Developer Console App ID | `ari:cloud:ecosystem::app/d0409bae-d6fe-4bc1-83fc-9d2708c496f4` |
 | Distribution Console URL | https://developer.atlassian.com/console/myapps/d0409bae-d6fe-4bc1-83fc-9d2708c496f4/manage/distribution |
-| Distribution install link | `[TBD]` |
+| Official Judge Installation Link | https://developer.atlassian.com/console/install/d0409bae-d6fe-4bc1-83fc-9d2708c496f4?signature=AYABeKRDdkqPm2o5NWRe5S9KAnwAAAADAAdhd3Mta21zAEthcm46YXdzOmttczp1cy13ZXN0LTI6NzA5NTg3ODM1MjQzOmtleS83MDVlZDY3MC1mNTdjLTQxYjUtOWY5Yi1lM2YyZGNjMTQ2ZTcAuAECAQB4CxqLTo9l4lqXuFjNim1xJM%2Bp%2F3TVP9xHS2BrU5DRRucBLhfJG%2Fp5shs5W7UX%2BOOlIAAAAH4wfAYJKoZIhvcNAQcGoG8wbQIBADBoBgkqhkiG9w0BBwEwHgYJYIZIAWUDBAEuMBEEDFuD9rgjxnjrc%2BNXIAIBEIA7L4pHAMpSuUj6TNNoUK7QYkdygBGaBCUmwbonqX%2BHPzC5%2BZfubKEa%2FJDRZa%2BgwgqpdXRJqkkxpgcQdsgAB2F3cy1rbXMAS2Fybjphd3M6a21zOmV1LXdlc3QtMTo3MDk1ODc4MzUyNDM6a2V5LzQ2MzBjZTZiLTAwYzMtNGRlMi04NzdiLTYyN2UyMDYwZTVjYwC4AQICAHi9bVMAkme4qVQX1fQHo6ePw3H40A7cGfz7yrmSfBWMXgH%2FjC%2B5ya6AHfUlElJfkoQNAAAAfjB8BgkqhkiG9w0BBwagbzBtAgEAMGgGCSqGSIb3DQEHATAeBglghkgBZQMEAS4wEQQMx7ayU%2FEHxJ7C5p%2BjAgEQgDue1E5bgvI7brAlTqwS3azsA3lJG005FJo9Ys2EKfhEy9lPBwvKpDKgCHPSs%2FYiXfWghDFTVaEVOEM9LgAHYXdzLWttcwBLYXJuOmF3czprbXM6dXMtZWFzdC0xOjcwOTU4NzgzNTI0MzprZXkvNmMxMjBiYTAtNGNkNS00OTg1LWI4MmUtNDBhMDQ5NTJjYzU3ALgBAgIAeDYASx0XCjkny4iLV6vz%2BKtEGSGT6kdt0QRpkn6D%2FlVEAZNHHjGRTBgz8Oz2IhItoGUAAAB%2BMHwGCSqGSIb3DQEHBqBvMG0CAQAwaAYJKoZIhvcNAQcBMB4GCWCGSAFlAwQBLjARBAzQehxkvS09Yj%2FDGmoCARCAO7R9%2FDjogiu7Sv0mQhaudrIJgjrFWQN88%2BFunva5pg1wTMnX1CdYCSxG084ipevzzaEj81jKm9EhzQpdAgAAAAAMAAAQAAAAAAAAAAAAAAAAAOsptNsRmwbpDbqfE%2BIgzkn%2F%2F%2F%2F%2FAAAAAQAAAAAAAAAAAAAAAQAAADJwt2F97uS9oCYWjEBzLBdIy3HmgXmfQM73y3eXMuMyOhy5cZ79FU0f19oDoZk75qdeknSP0wMf4nG3wdXjM1t9wqk%3D&product=jira&product=confluence |
 | Demo video (public, < 5 min) | `[TBD]` |
 | Marketplace listing or review ticket URL | `[TBD]` |
-| Source repository (optional) | `[TBD]` |
+| GitHub Repo | https://github.com/SCDO-MEL/experiment-proof-gate |
+| Privacy Policy | https://github.com/SCDO-MEL/experiment-proof-gate/blob/main/PRIVACY.md |
+| Terms of Service | https://github.com/SCDO-MEL/experiment-proof-gate/blob/main/TERMS.md |
 
 ## Built with
 
