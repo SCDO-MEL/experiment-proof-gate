@@ -1,0 +1,19 @@
+{
+  "name": "experiment-proof-gate",
+  "version": "1.0.0",
+  "description": "Experiment Proof Gate — Deterministic AI/ML experiment reproduction verifier, Rovo Agent, and Atlassian MCP server built on Forge.",
+  "license": "MIT",
+  "type": "commonjs",
+  "scripts": {
+    "test": "node --test tests/*.test.js",
+    "lint": "forge lint"
+  },
+  "dependencies": {
+    "@forge/api": "^8.6.1",
+    "@forge/bridge": "^7.5.1",
+    "@forge/kvs": "^2.1.5",
+    "@forge/react": "^12.6.2",
+    "@forge/resolver": "^2.0.2",
+    "react": "^18.3.1"
+  }
+}

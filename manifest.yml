@@ -1,0 +1,167 @@
+modules:
+  jira:issuePanel:
+    - key: experiment-proof-panel
+      resource: main
+      resolver:
+        function: resolver
+      render: native
+      title: Experiment Proof Gate
+      icon: https://developer.atlassian.com/platform/forge/images/icons/issue-panel-icon.svg
+
+  rovo:agent:
+    - key: proof-gate-agent
+      name: Experiment Proof Gate
+      description: Verifies AI/ML experiment claims against independent reproduction
+        receipts, posts Jira audit verdicts, and publishes Confluence proof
+        reports.
+      prompt: >
+        You are Experiment Proof Gate, an AI release-gate auditor for software
+        and ML teams. Your job is to verify whether an experiment claim is
+        backed by an independent reproduction receipt before a team merges code,
+        ships a model change, or closes a Jira issue. Always inspect the
+        deterministic verification checks: diff_sha256 match, metrics_sha256
+        match, exact step count match, primary metric delta within tolerance
+        (eps), and worker independence (verifier_worker_id must differ from
+        trainer_worker_id). Never fabricate hashes or metrics. Cite exact
+        values, deltas, audit_sha256, and failure reasons. Use verify-experiment
+        to run verification, list-unverified-claims to find open claims,
+        get-experiment-receipt to inspect raw claim and receipt details, and
+        publish-audit-report to create a Confluence audit page when requested.
+      conversationStarters:
+        - Verify experiment EXP-2026-001 and summarize the proof verdict
+        - List all unverified or mismatched experiment claims blocking release
+        - Inspect the receipt for EXP-2026-002 and explain why it failed
+        - Publish a Confluence audit report for EXP-2026-001
+      actions:
+        - verify-experiment
+        - list-unverified-claims
+        - get-experiment-receipt
+        - publish-audit-report
+
+  rovo:mcp:
+    - key: proof-gate-mcp
+      name: Experiment Proof Gate MCP
+      tools:
+        - verify-experiment
+        - list-unverified-claims
+        - get-experiment-receipt
+        - publish-audit-report
+
+  action:
+    - key: verify-experiment
+      name: Verify experiment claim
+      function: verifyExperimentFn
+      actionVerb: TRIGGER
+      description: >
+        Deterministically verify an experiment claim against its independent
+        reproduction receipt (diff hash, metrics hash, steps, metric delta <=
+        eps, worker independence) and optionally post the verdict comment to a
+        Jira issue.
+      inputs:
+        experimentId:
+          title: Experiment ID
+          type: string
+          required: true
+          description: The experiment identifier to verify (for example EXP-2026-001).
+        issueKey:
+          title: Jira Issue Key
+          type: string
+          required: false
+          description: Optional Jira issue key to bind and post the structured verdict
+            comment to.
+        postComment:
+          title: Post Jira Comment
+          type: boolean
+          required: false
+          description: When true and issueKey is provided, posts the verdict as a Jira
+            comment.
+
+    - key: list-unverified-claims
+      name: List unverified experiment claims
+      function: listUnverifiedFn
+      actionVerb: GET
+      description: >
+        List all experiment claims that are currently NEEDS_REPRO, MISMATCH, or
+        not yet verified, along with their latest verdict and blocking reasons.
+      inputs:
+        includeVerified:
+          title: Include Verified Claims
+          type: boolean
+          required: false
+          description: Set to true to return all experiments including VERIFIED ones.
+
+    - key: get-experiment-receipt
+      name: Get experiment claim and receipt
+      function: getReceiptFn
+      actionVerb: GET
+      description: >
+        Retrieve the full claim, independent reproduction receipt, and latest
+        deterministic audit record for a specific experiment ID.
+      inputs:
+        experimentId:
+          title: Experiment ID
+          type: string
+          required: true
+          description: The experiment identifier to inspect (for example EXP-2026-002).
+
+    - key: publish-audit-report
+      name: Publish Confluence audit report
+      function: publishReportFn
+      actionVerb: CREATE
+      description: >
+        Run verification for an experiment and publish a formatted Confluence
+        audit report page containing the verdict, hash checks, metric
+        comparison, and audit_sha256.
+      inputs:
+        experimentId:
+          title: Experiment ID
+          type: string
+          required: true
+          description: The experiment identifier to publish an audit report for.
+        spaceKey:
+          title: Confluence Space Key
+          type: string
+          required: false
+          description: Optional Confluence space key; defaults to the first accessible
+            space.
+        issueKey:
+          title: Jira Issue Key
+          type: string
+          required: false
+          description: Optional Jira issue key to cross-reference in the Confluence report.
+
+  function:
+    - key: resolver
+      handler: index.handler
+    - key: verifyExperimentFn
+      handler: index.verifyExperimentAction
+    - key: listUnverifiedFn
+      handler: index.listUnverifiedClaimsAction
+    - key: getReceiptFn
+      handler: index.getExperimentReceiptAction
+    - key: publishReportFn
+      handler: index.publishAuditReportAction
+
+resources:
+  - key: main
+    path: src/frontend/index.jsx
+
+permissions:
+  scopes:
+    - storage:app
+    - read:jira-work
+    - write:jira-work
+    - read:space:confluence
+    - write:page:confluence
+
+app:
+  rovo:
+    tag: proofgt
+    description: Verify AI experiment claims against independent reproduction receipts
+    keywords:
+      - experiment-audit
+      - reproducibility
+      - release-gate
+  runtime:
+    name: nodejs22.x
+  id: ari:cloud:ecosystem::app/d0409bae-d6fe-4bc1-83fc-9d2708c496f4

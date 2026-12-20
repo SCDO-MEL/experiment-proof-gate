@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512" role="img" aria-label="Experiment Proof Gate icon">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0C66E4"/>
+      <stop offset="1" stop-color="#09326C"/>
+    </linearGradient>
+    <linearGradient id="shield" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFFFFF"/>
+      <stop offset="1" stop-color="#E9F2FF"/>
+    </linearGradient>
+    <linearGradient id="check" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#1D9AAA"/>
+      <stop offset="1" stop-color="#0C66E4"/>
+    </linearGradient>
+  </defs>
+  <!-- rounded tile -->
+  <rect x="16" y="16" width="480" height="480" rx="108" fill="url(#bg)"/>
+  <!-- proof hash nodes: left and right linked chains -->
+  <g stroke="#8FD3F4" stroke-width="10" stroke-linecap="round" opacity="0.9">
+    <line x1="84" y1="196" x2="84" y2="316"/>
+    <line x1="428" y1="196" x2="428" y2="316"/>
+  </g>
+  <g fill="#8FD3F4">
+    <rect x="66" y="178" width="36" height="36" rx="9"/>
+    <rect x="66" y="238" width="36" height="36" rx="9"/>
+    <rect x="66" y="298" width="36" height="36" rx="9"/>
+    <rect x="410" y="178" width="36" height="36" rx="9"/>
+    <rect x="410" y="238" width="36" height="36" rx="9"/>
+    <rect x="410" y="298" width="36" height="36" rx="9"/>
+  </g>
+  <g fill="#09326C" opacity="0.55">
+    <rect x="77" y="189" width="14" height="14" rx="3"/>
+    <rect x="77" y="309" width="14" height="14" rx="3"/>
+    <rect x="421" y="249" width="14" height="14" rx="3"/>
+  </g>
+  <!-- shield -->
+  <path d="M256 92 L372 134 V246 C372 322 324 382 256 414 C188 382 140 322 140 246 V134 Z"
+        fill="url(#shield)" stroke="#8FD3F4" stroke-width="8" stroke-linejoin="round"/>
+  <!-- inner shield line -->
+  <path d="M256 118 L348 152 V246 C348 308 310 358 256 386 C202 358 164 308 164 246 V152 Z"
+        fill="none" stroke="#0C66E4" stroke-width="5" opacity="0.25" stroke-linejoin="round"/>
+  <!-- checkmark -->
+  <path d="M200 252 L240 294 L318 208" fill="none" stroke="url(#check)" stroke-width="30"
+        stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- hash bars under the check, cryptographic proof motif -->
+  <g fill="#1D7AFC">
+    <rect x="206" y="322" width="100" height="12" rx="6" opacity="0.85"/>
+    <rect x="222" y="344" width="68" height="12" rx="6" opacity="0.6"/>
+  </g>
+</svg>
